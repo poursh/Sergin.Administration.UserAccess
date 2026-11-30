@@ -96,9 +96,9 @@ public class Role : AggregateRoot<RoleId>
     }
 }
 
-public sealed record RoleId(Guid Value);
+public sealed record RoleId(Guid Value) : IValueObject<Guid>;
 
-public sealed record RoleName(string Value)
+public sealed record RoleName(string Value) : IValueObject<string>
 {
     public const int MaxLength = 100;
 }

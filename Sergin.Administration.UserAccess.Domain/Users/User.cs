@@ -168,22 +168,22 @@ public class User : AggregateRoot<UserInternalId>
     public void Deactivate() => IsActive = false;
 }
 
-public sealed record UserInternalId(Guid Value);
+public sealed record UserInternalId(Guid Value) : IValueObject<Guid>;
 
 // MaxLength constants: the one number a command validator, a Blazor form model's [StringLength] and an
 // EF HasMaxLength all read, so a limit is never repeated as a literal in three places.
-public sealed record UserName(string Value)
+public sealed record UserName(string Value) : IValueObject<string>
 {
     public const int MaxLength = 100;
 }
 
 /// <summary>The identity provider's stable subject identifier — Keycloak's <c>sub</c>.</summary>
-public sealed record ExternalUserId(string Value)
+public sealed record ExternalUserId(string Value) : IValueObject<string>
 {
     public const int MaxLength = 200;
 }
 
-public sealed record EmailAddress(string Value)
+public sealed record EmailAddress(string Value) : IValueObject<string>
 {
     public const int MaxLength = 320;
 }

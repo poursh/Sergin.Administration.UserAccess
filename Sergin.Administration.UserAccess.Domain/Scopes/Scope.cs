@@ -116,13 +116,13 @@ public class Scope : AggregateRoot<ScopeId>
 /// <summary>The scopes a move re-pathed: the moved scope and every scope below it.</summary>
 public sealed record ScopesMovedDomainEvent(Guid Id, DateTime OccurredOnUtc, IReadOnlyCollection<Guid> ScopeIds) : IDomainEvent;
 
-public sealed record ScopeId(Guid Value)
+public sealed record ScopeId(Guid Value) : IValueObject<Guid>
 {
     /// <summary>This id as one <c>ltree</c> label: 32 hex digits, no hyphens.</summary>
     public string Label => Value.ToString("N");
 }
 
-public sealed record ScopeName(string Value)
+public sealed record ScopeName(string Value) : IValueObject<string>
 {
     public const int MaxLength = 200;
 }
@@ -131,7 +131,7 @@ public sealed record ScopeName(string Value)
 /// The dot-separated chain of <see cref="ScopeId.Label"/>s from the root to a scope, root first. The same
 /// string Postgres stores as <c>ltree</c>, so <see cref="IsAncestorOrSelfOf"/> here and <c>@&gt;</c> in SQL agree.
 /// </summary>
-public sealed record ScopePath(string Value)
+public sealed record ScopePath(string Value) : IValueObject<string>
 {
     private const char Separator = '.';
 

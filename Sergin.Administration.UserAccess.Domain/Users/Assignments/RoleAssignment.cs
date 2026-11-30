@@ -56,10 +56,10 @@ public class RoleAssignment : Entity<RoleAssignmentId>
     }
 }
 
-public sealed record RoleAssignmentId(Guid Value);
+public sealed record RoleAssignmentId(Guid Value) : IValueObject<Guid>;
 
 /// <summary>An optional start and end; either may be open. <see cref="Create"/> refuses an end at or before the start.</summary>
-public sealed record ValidityPeriod
+public sealed record ValidityPeriod : IValueObject
 {
     private ValidityPeriod(DateTime? fromUtc, DateTime? untilUtc)
     {
