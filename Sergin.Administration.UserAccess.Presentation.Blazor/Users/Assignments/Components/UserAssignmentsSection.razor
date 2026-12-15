@@ -41,8 +41,7 @@
         </MudSimpleTable>
     }
 
-    <MudCard Outlined="true" Class="mt-4">
-        <MudCardContent>
+    <MudPaper Outlined="true" Class="pa-4 mt-4">
             <MudText Typo="Typo.subtitle1">@Localizer.Text(AssignmentUiTexts.AssignTitle)</MudText>
             <MudSelect Variant="Variant.Outlined" Margin="Margin.Dense" T="Guid" Value="model.ScopeId" ValueChanged="OnScopeChangedAsync" Label="@Localizer.Text(AssignmentTexts.ScopeId.Label)">
                 @foreach (ScopeTreeItem scope in scopes)
@@ -61,12 +60,11 @@
                            Label="@Localizer.Text(AssignmentTexts.ValidFromUtc.Label)" HelperText="@OptionalHint" Clearable="true" />
             <MudDatePicker Culture="@Formatter.Culture" Variant="Variant.Outlined" Margin="Margin.Dense" @bind-Date="model.ValidUntilUtc"
                            Label="@Localizer.Text(AssignmentTexts.ValidUntilUtc.Label)" HelperText="@OptionalHint" Clearable="true" />
-        </MudCardContent>
-        <MudCardActions>
+        <div class="d-flex mt-4">
             <MudButton Variant="Variant.Filled" Color="Color.Primary"
                        Disabled="@(busy || model.RoleId == Guid.Empty)" OnClick="AssignAsync">@Localizer.Text(AssignmentUiTexts.Assign)</MudButton>
-        </MudCardActions>
-    </MudCard>
+        </div>
+    </MudPaper>
 </SerginEntityListView>
 
 <SerginEntityListView TitleText="AssignmentUiTexts.EffectiveTitle" Count="effective.Count">
